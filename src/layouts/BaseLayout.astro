@@ -1,0 +1,135 @@
+---
+import { getTagStats } from '../utils/posts';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const SITE_TITLE = "Extreme|FX - Marcelo Volmaro's blog";
+const DEFAULT_DESCRIPTION =
+  'Marcelo Volmaro on Programming, User Experience and anything else.';
+
+const { title, description = DEFAULT_DESCRIPTION } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const topTags = (await getTagStats()).slice(0, 10);
+const currentYear = new Date().getFullYear();
+---
+
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl.href} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300&family=Roboto:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/assets/styles/site.css" rel="stylesheet" />
+
+    <link
+      type="application/rss+xml"
+      rel="alternate"
+      title={SITE_TITLE}
+      href="/feed.rss"
+    />
+
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl.href} />
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <hr />
+        <div>
+          <p>
+            <strong><a href="/">Extreme|FX</a></strong>
+            <span>{DEFAULT_DESCRIPTION}</span>
+          </p>
+
+          <nav aria-label="Main navigation">
+            <a href="/posts">Archive</a>
+            <a href="/about">About Me</a>
+            <a href="/contact">Contact</a>
+            <a href="/feed.rss">Subscribe</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <aside>
+        <div class="about">
+          <h4>About the author</h4>
+          <p>
+            <strong>Marcelo Volmaro - User Experience Specialist</strong>
+            Marcelo is an award-winning user experience specialist, working on
+            information architecture, interaction design, usability engineering,
+            visual design and prototype engineering.<br />
+            He works with teams of top web designers, developers and localization
+            specialists located all over the world helping clients design,
+            develop, and deploy usable global applications/websites that fully
+            function for the world's markets.
+          </p>
+        </div>
+
+        {
+          topTags.length > 0 && (
+            <div class="tags">
+              <h4>Tags</h4>
+              <div>
+                {topTags.map((tag) => (
+                  <a href={`/tags/${tag.slug}`}>
+                    <b>{tag.name}</b> <i>{tag.count}</i>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+
+    <footer>
+      <hr />
+      <p>
+        © 2005 - {currentYear} Extreme|FX. All rights reserved. Trademarks are
+        property of their respective owners.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  pre.astro-code {
+    padding: 1rem;
+    border-radius: 4px;
+    border: 1px solid #e1e4e8;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 1rem 0;
+  }
+
+  :not(pre) > code {
+    background-color: #f3f4f6;
+    padding: 0.15em 0.35em;
+    border-radius: 3px;
+    font-size: 0.9em;
+  }
+</style>

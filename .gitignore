@@ -1,5 +1,5 @@
-output/
-config.wyam.hash
-packages.xml
-build/Styles/Styles/obj/
-build/Styles/Styles/wwwroot/
+node_modules/
+dist/
+.astro/
+.netlify/
+.DS_Store

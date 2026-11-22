@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getSortedPosts, getTagStats, slugifyTag } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const [posts, tags] = await Promise.all([getSortedPosts(), getTagStats()]);
+  return tags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: {
+      tagName: tag.name,
+      posts: posts.filter((p) =>
+        p.data.Tags.some((t) => slugifyTag(t) === tag.slug)
+      ),
+    },
+  }));
+}
+
+const { tagName, posts } = Astro.props;
+---
+
+<BaseLayout title={`Tag: ${tagName}`} description={`Posts tagged with ${tagName}`}>
+  <h1>Posts tagged "{tagName}"</h1>
+  {posts.map((post) => <PostCard post={post} />)}
+
+  <nav class="back-to-posts">
+    <a href="/posts" data-icon-before="chevron_left">Back to posts</a>
+  </nav>
+</BaseLayout>

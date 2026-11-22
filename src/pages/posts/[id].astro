@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPostDate, getSortedPosts, slugifyTag } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { iso, day, monthYear } = formatPostDate(post.data.Published);
+const sortedTags = [...post.data.Tags].sort((a, b) => a.localeCompare(b));
+---
+
+<BaseLayout title={post.data.Title} description={post.data.Lead}>
+  <article>
+    <div class="article-header">
+      <p class="publishing-date">
+        <span>Posted on</span>
+        <time datetime={iso}>
+          <span>{day}</span>
+          <span>{monthYear}</span>
+        </time>
+      </p>
+      <h2>{post.data.Title}</h2>
+    </div>
+
+    <Content />
+
+    {
+      sortedTags.length > 0 && (
+        <p class="tags">
+          Posted under
+          {sortedTags.map((tag) => (
+            <a href={`/tags/${slugifyTag(tag)}`}>{tag}</a>
+          ))}
+        </p>
+      )
+    }
+
+    <nav class="back-to-posts">
+      <a href="/posts" data-icon-before="chevron_left">Back to posts</a>
+    </nav>
+  </article>
+</BaseLayout>
