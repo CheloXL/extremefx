@@ -1,0 +1,29 @@
+---
+import { formatPostDate, type Post } from '../utils/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { iso, day, monthYear } = formatPostDate(post.data.Published);
+---
+
+<article>
+  <div class="article-header">
+    <p class="publishing-date">
+      <span>Posted on</span>
+      <time datetime={iso}>
+        <span>{day}</span>
+        <span>{monthYear}</span>
+      </time>
+    </p>
+    <h2>{post.data.Title}</h2>
+  </div>
+
+  {post.data.Lead && <p>{post.data.Lead}</p>}
+
+  <div class="read-more">
+    <a href={`/posts/${post.id}`}>read more…</a>
+  </div>
+</article>

@@ -1,1 +1,0 @@
-@dotnet wyam -o ../public/

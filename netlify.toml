@@ -1,0 +1,138 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Security headers for all routes
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Long-term immutable cache for Astro hashed bundles
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache static assets (images, fonts, CSS)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
+# Legacy Wyam URL redirects (SEO preservation)
+[[redirects]]
+  from = "/index2"
+  to = "/2"
+  status = 301
+
+[[redirects]]
+  from = "/index3"
+  to = "/3"
+  status = 301
+
+[[redirects]]
+  from = "/index4"
+  to = "/4"
+  status = 301
+
+[[redirects]]
+  from = "/index5"
+  to = "/5"
+  status = 301
+
+[[redirects]]
+  from = "/posts/page2"
+  to = "/posts/2"
+  status = 301
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
+
+[[redirects]]
+  from = "/feed.atom"
+  to = "/feed.rss"
+  status = 301
+
+# Legacy capitalized tag URLs
+[[redirects]]
+  from = "/tags/Flash"
+  to = "/tags/flash"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Code"
+  to = "/tags/code"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Translation"
+  to = "/tags/translation"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Javascript"
+  to = "/tags/javascript"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Games"
+  to = "/tags/games"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Internationalization"
+  to = "/tags/internationalization"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Localization"
+  to = "/tags/localization"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Cms"
+  to = "/tags/cms"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Web"
+  to = "/tags/web"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Globalization"
+  to = "/tags/globalization"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Design"
+  to = "/tags/design"
+  status = 301
+
+[[redirects]]
+  from = "/tags/UI"
+  to = "/tags/ui"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Accessibility"
+  to = "/tags/accessibility"
+  status = 301
+
+[[redirects]]
+  from = "/tags/CSharp"
+  to = "/tags/csharp"
+  status = 301
+
+[[redirects]]
+  from = "/tags/Example"
+  to = "/tags/example"
+  status = 301

@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getSortedPosts } from '../utils/posts';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getSortedPosts();
+  return paginate(posts, { pageSize: 5 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const pageTitle = page.currentPage > 1 ? `Page ${page.currentPage}` : undefined;
+---
+
+<BaseLayout title={pageTitle}>
+  {page.data.map((post) => <PostCard post={post} />)}
+
+  {
+    (page.url.prev || page.url.next) && (
+      <nav class="pagination" aria-label="Pagination">
+        {page.url.prev && (
+          <a href={page.url.prev} data-icon-before="chevron_left">
+            Newer
+          </a>
+        )}
+        {page.url.next && (
+          <a href={page.url.next} data-icon-after="chevron_right">
+            Older
+          </a>
+        )}
+      </nav>
+    )
+  }
+</BaseLayout>
